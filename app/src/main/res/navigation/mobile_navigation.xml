@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_firstFragment">
+
+    <fragment
+        android:id="@+id/nav_firstFragment"
+        android:name="com.bsuir.justfordrawer.FirstFragment"
+        android:label="@string/basic_search"
+        tools:layout="@layout/fragment_first" >
+        <action
+            android:id="@+id/action_nav_firstFragment_to_nav_secondFragment"
+            app:destination="@id/nav_secondFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_favoriteMoviesFragment"
+        android:name="com.bsuir.justfordrawer.FavoriteMoviesFragment"
+        android:label="@string/favorite"
+        tools:layout="@layout/fragment_favorite_movies" >
+        <action
+            android:id="@+id/action_favoriteMoviesFragment_to_secondFragment"
+            app:destination="@id/nav_secondFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_fragment_settings"
+        android:name="com.bsuir.justfordrawer.FragmentSettings"
+        android:label="@string/manage_search"
+        tools:layout="@layout/fragment_settings" >
+        <action
+            android:id="@+id/action_fragment_settings_to_fragment_manage_search"
+            app:destination="@id/nav_fragment_manage_search" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_fragment_manage_search"
+        android:name="com.bsuir.justfordrawer.FragmentManageSearch"
+        android:label="@string/manage_search"
+        tools:layout="@layout/fragment_manage_search">
+        <action
+            android:id="@+id/action_fragment_manage_search_to_secondFragment"
+            app:destination="@id/nav_secondFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/nav_secondFragment"
+        android:name="com.bsuir.justfordrawer.SecondFragment"
+        android:label="@string/menu_film"
+        tools:layout="@layout/fragment_second" />
+
+
+
+</navigation>

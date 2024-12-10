@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "198512409",
+    "project_id": "filmsbydrawer",
+    "storage_bucket": "filmsbydrawer.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:198512409:android:a35c2b2f96a47edb713f88",
+        "android_client_info": {
+          "package_name": "com.bsuir.justfordrawer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCxhayg5Z4LEFThKIIH1OtpBpqLAg7jSgQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

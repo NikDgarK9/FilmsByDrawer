@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18dp"
+        android:text="Выбор жанра:" />
+
+    <Spinner
+        android:id="@+id/genre_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18dp"
+        android:text="Выбор страны:"
+        android:layout_marginTop="20dp"/>
+
+    <Spinner
+        android:id="@+id/country_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18dp"
+        android:text="Сортировка по:"
+        android:layout_marginTop="20dp"/>
+
+    <Spinner android:id="@+id/order_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18dp"
+        android:text="Рейтинг от:"
+        android:layout_marginTop="20dp"/>
+
+    <SeekBar
+        android:id="@+id/rating_seekbarFrom"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:max="10" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18dp"
+        android:text="Рейтинг до:" />
+    <SeekBar
+        android:id="@+id/rating_seekbarTo"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:max="10" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18dp"
+        android:text="Диапазон лет:"
+        android:layout_marginTop="20dp"/>
+
+    <EditText
+        android:id="@+id/year_from_edittext"
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:hint="от"
+        android:inputType="number" />
+
+    <EditText
+        android:id="@+id/year_to_edittext"
+        android:layout_width="180dp"
+        android:layout_height="wrap_content"
+        android:hint="до"
+        android:inputType="number" />
+
+    <Button android:id="@+id/apply_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="Применить"
+        android:layout_marginTop="20dp"/>
+
+</LinearLayout>
