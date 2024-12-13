@@ -36,7 +36,7 @@ public class FavoriteFragment extends Fragment {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         if (mAuth.getCurrentUser () != null) {
             String userId = mAuth.getCurrentUser ().getUid();
-            moviesRef = db.collection("users").document(userId).collection("favoriteMovies");
+            moviesRef = db.collection("users").document(userId).collection("Movies");
         }
     }
 
@@ -56,7 +56,9 @@ public class FavoriteFragment extends Fragment {
     }
 
     private void loadFavoriteMovies() {
-        moviesRef.get().addOnCompleteListener(task -> {
+        moviesRef.
+                whereEqualTo("favorite",true).
+                get().addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
                 favoriteMovies.clear();
                 for (QueryDocumentSnapshot document : task.getResult()) {

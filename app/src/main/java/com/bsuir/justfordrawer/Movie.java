@@ -1,19 +1,20 @@
 package com.bsuir.justfordrawer;
 
 public class Movie {
-    private String MovieID,title,year,rating,genres,description,imageUrl;
+    private String MovieID,title,year,rating,genres,countries,description,imageUrl;
     private boolean isFavorite,isWatched,isWillWatch;
 
     public Movie(){
         //empty constructor
     }
 
-    public Movie(String MovieID,String title, String year, String rating, String genres, String description, String imageUrl, boolean isFavorite, boolean isWatched, boolean isWillWatched) {
+    public Movie(String MovieID,String title, String year, String rating, String genres,String countries, String description, String imageUrl, boolean isFavorite, boolean isWatched, boolean isWillWatched) {
         this.MovieID = MovieID;
         this.title = title;
         this.year = year;
         this.rating = rating;
         this.genres = genres;
+        this.countries=countries;
         this.description = description;
         this.imageUrl = imageUrl;
         this.isFavorite=isFavorite;
@@ -38,6 +39,7 @@ public class Movie {
     public String getGenres() {
         return genres;
     }
+    public String getCountries(){return countries;}
 
     public String getDescription() {
         return description;

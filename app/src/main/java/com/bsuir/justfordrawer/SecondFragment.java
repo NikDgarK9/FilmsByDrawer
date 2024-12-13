@@ -53,7 +53,7 @@ import java.util.Map;
 public class SecondFragment extends Fragment {
     private RequestQueue rQueue;
     private ImageView PreviewIco;
-    private TextView TextTitle, TextYear, TextRating,TextGenres, TextDescription;
+    private TextView TextTitle, TextYear, TextRating,TextGenres,TextCountries, TextDescription;
     private ImageButton star_btn;
     private Switch SwitchWatched;
     private Switch SwitchWillWatch;
@@ -61,8 +61,6 @@ public class SecondFragment extends Fragment {
     private FirebaseFirestore db;
     FirebaseAuth mAuth;
     private CollectionReference moviesRef;
-    private CollectionReference moviesWatched;
-    private CollectionReference moviesWillWatch;
     private String imageUrl;
 
     private RecyclerView recyclerView;
@@ -92,6 +90,7 @@ public class SecondFragment extends Fragment {
         TextYear = view.findViewById(R.id.textYear);
         TextRating = view.findViewById(R.id.textRating);
         TextGenres =view.findViewById(R.id.textGenres);
+        TextCountries=view.findViewById(R.id.textCountries);
         TextDescription = view.findViewById(R.id.textDescription);
         star_btn=view.findViewById(R.id.star_btn);
         SwitchWatched=view.findViewById(R.id.switchWatched);
@@ -239,6 +238,16 @@ public class SecondFragment extends Fragment {
                         }
                         String genres = TextUtils.join(", ", genresList);
                         TextGenres.setText(genres);
+                        // Извлекаем страны
+                        JSONArray countriesArray=film.getJSONArray("countries");
+                        List<String> countriesList = new ArrayList<>();
+                        for (int i=0; i < countriesArray.length(); i++){
+                            JSONObject countryObject = countriesArray.getJSONObject(i);
+                            String country = countryObject.getString("country");
+                            countriesList.add(country);
+                        }
+                        String countries = TextUtils.join(", ", countriesList);
+                        TextCountries.setText(countries);
 
                         String descriptionExist = film.optString("description","null");
                         if(descriptionExist != "null"){
@@ -374,6 +383,7 @@ private void onClickStar() {
     String year = TextYear.getText().toString();
     String rating = TextRating.getText().toString();
     String genres = TextGenres.getText().toString();
+    String countries = TextCountries.getText().toString();
     String description = TextDescription.getText().toString();
     String movieID = getArguments().getString("filmId");
 
@@ -384,7 +394,7 @@ private void onClickStar() {
                 DocumentSnapshot document = task.getResult();
                 if (!document.exists()) {
                     // Фильм не существует, добавляем его
-                    Movie newMovie = new Movie(movieID, title, year, rating, genres, description, imageUrl, isStarFilled, false, false);
+                    Movie newMovie = new Movie(movieID, title, year, rating, genres, countries, description, imageUrl, isStarFilled, false, false);
                     moviesRef.document(movieID).set(newMovie).addOnSuccessListener(aVoid -> {
                         Log.d("TAG", "Movie added with ID: " + movieID);
                     });

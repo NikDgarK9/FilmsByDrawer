@@ -27,7 +27,7 @@ public class WillWatchFragment extends Fragment {
     private FavoriteMoviesAdapter adapter;
     private List<Movie> willwatchMovies = new ArrayList<>();
     private FirebaseFirestore db;
-    private CollectionReference moviesWillWatch;
+    private CollectionReference moviesRef;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -36,7 +36,7 @@ public class WillWatchFragment extends Fragment {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         if (mAuth.getCurrentUser () != null) {
             String userId = mAuth.getCurrentUser ().getUid();
-            moviesWillWatch = db.collection("users").document(userId).collection("moviesWillWatch");
+            moviesRef = db.collection("users").document(userId).collection("Movies");
         }
     }
 
@@ -56,7 +56,9 @@ public class WillWatchFragment extends Fragment {
     }
 
     private void loadFavoriteMovies() {
-        moviesWillWatch.get().addOnCompleteListener(task -> {
+        moviesRef.
+                whereEqualTo("willWatch",true).
+                get().addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
                 willwatchMovies.clear();
                 for (QueryDocumentSnapshot document : task.getResult()) {

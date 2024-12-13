@@ -26,16 +26,16 @@
 
             <TextView
                 android:id="@+id/textTitle"
-                android:layout_width="331dp"
-                android:layout_height="46dp"
-                android:layout_marginStart="16dp"
+                android:layout_width="334dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
-                android:layout_marginEnd="5dp"
                 android:text="TitleName"
                 android:textColor="#000"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@+id/star_btn"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -97,7 +97,7 @@
             <TextView
                 android:id="@+id/textGenres"
                 android:layout_width="202dp"
-                android:layout_height="65dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:layout_marginEnd="5dp"
                 android:text="Genres"
@@ -108,18 +108,19 @@
                 app:layout_constraintStart_toStartOf="@+id/Genres"
                 app:layout_constraintTop_toBottomOf="@+id/Genres" />
 
+
             <TextView
                 android:id="@+id/textDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginEnd="8dp"
                 android:text="Some description..."
                 android:textSize="15sp"
-                android:layout_marginTop="16dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/recyclerViewAwards" />
+                app:layout_constraintTop_toBottomOf="@+id/recyclerViewStaff" />
 
 
             <ImageButton
@@ -139,20 +140,20 @@
                 android:id="@+id/switchWatched"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="5dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="8dp"
                 android:text="Просмотрено"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/textGenres" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/previewIco" />
 
             <Switch
                 android:id="@+id/switchWillWatch"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
+                android:layout_marginEnd="16dp"
                 android:text="Буду смотреть"
-                app:layout_constraintEnd_toEndOf="@+id/switchWatched"
-                app:layout_constraintTop_toBottomOf="@+id/switchWatched" />
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/switchWatched" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewStaff"
@@ -176,25 +177,52 @@
                 android:id="@+id/textViewActors"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
                 android:layout_marginTop="8dp"
                 android:text="Режисеры и актеры:"
-                android:textStyle="bold"
-                android:textSize="15dp"
                 android:textColor="@color/black"
+                android:textSize="15dp"
+                android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/previewIco" />
+                app:layout_constraintTop_toBottomOf="@+id/switchWillWatch" />
 
             <TextView
                 android:id="@+id/textViewAwards"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
                 android:layout_marginTop="8dp"
                 android:text="Награды и номинации:"
-                android:textStyle="bold"
-                android:textSize="15dp"
                 android:textColor="@color/black"
+                android:textSize="15dp"
+                android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/recyclerViewStaff" />
+                app:layout_constraintTop_toBottomOf="@+id/textDescription" />
+
+            <TextView
+                android:id="@+id/Countries"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Страны:"
+                android:textColor="#000"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="@+id/textGenres"
+                app:layout_constraintTop_toBottomOf="@+id/textGenres" />
+
+            <TextView
+                android:id="@+id/textCountries"
+                android:layout_width="202dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="5dp"
+                android:text="Countries"
+                android:textColor="#000"
+                android:textSize="15sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.05"
+                app:layout_constraintStart_toStartOf="@+id/Countries"
+                app:layout_constraintTop_toBottomOf="@+id/Countries" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
