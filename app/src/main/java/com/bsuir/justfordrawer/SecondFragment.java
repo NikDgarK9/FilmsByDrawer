@@ -53,7 +53,7 @@ import java.util.Map;
 public class SecondFragment extends Fragment {
     private RequestQueue rQueue;
     private ImageView PreviewIco;
-    private TextView TextTitle, TextYear, TextRating,TextGenres,TextCountries, TextDescription;
+    private TextView TextTitle, TextYear, TextRating,TextGenres,TextCountries, TextDescription,noAwardsMessage;
     private ImageButton star_btn;
     private Switch SwitchWatched;
     private Switch SwitchWillWatch;
@@ -63,7 +63,7 @@ public class SecondFragment extends Fragment {
     private CollectionReference moviesRef;
     private String imageUrl;
 
-    private RecyclerView recyclerView;
+    private RecyclerView recyclerView,recyclerViewAwards;
     private StaffAdapter adapter;
     private List<Staff> staffList;
 
@@ -92,6 +92,7 @@ public class SecondFragment extends Fragment {
         TextGenres =view.findViewById(R.id.textGenres);
         TextCountries=view.findViewById(R.id.textCountries);
         TextDescription = view.findViewById(R.id.textDescription);
+        noAwardsMessage=view.findViewById(R.id.noAwardsMessage);
         star_btn=view.findViewById(R.id.star_btn);
         SwitchWatched=view.findViewById(R.id.switchWatched);
         SwitchWillWatch=view.findViewById(R.id.switchWillWatch);
@@ -106,7 +107,7 @@ public class SecondFragment extends Fragment {
         // Инициализация RecyclerView и списка "Наград"
         awardList = new ArrayList<>();
         awardAdapter = new AwardAdapter(awardList);
-        RecyclerView recyclerViewAwards = view.findViewById(R.id.recyclerViewAwards);
+        recyclerViewAwards = view.findViewById(R.id.recyclerViewAwards);
         recyclerViewAwards.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerViewAwards.setAdapter(awardAdapter);
 
@@ -151,8 +152,10 @@ public class SecondFragment extends Fragment {
 
 
         SwitchWatched.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            String movieID = getArguments().getString("filmId");
             if (isChecked) {
                 SwitchWillWatch.setChecked(false);
+                addMovieIfNotExists(movieID, "watched", true);
                 updateMovieField("watched", true);
             } else {
                 updateMovieField("watched", false);
@@ -160,8 +163,10 @@ public class SecondFragment extends Fragment {
         });
 
         SwitchWillWatch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            String movieID = getArguments().getString("filmId");
             if (isChecked) {
                 SwitchWatched.setChecked(false);
+                addMovieIfNotExists(movieID, "willWatch", true);
                 updateMovieField("willWatch", true);
             } else {
                 updateMovieField("willWatch", false);
@@ -356,6 +361,17 @@ public class SecondFragment extends Fragment {
                             // Обновление адаптера для наград
                             awardAdapter.updateAwards(awardsList);
 
+                            // Проверяем, есть ли награды
+                            if (awardsList.isEmpty()) {
+                                // Если наград нет, показываем сообщение
+                                recyclerViewAwards.setVisibility(View.GONE);
+                                noAwardsMessage.setVisibility(View.VISIBLE);
+                            } else {
+                                // Если награды есть, показываем RecyclerView
+                                recyclerViewAwards.setVisibility(View.VISIBLE);
+                                noAwardsMessage.setVisibility(View.GONE);
+                            }
+
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
@@ -441,6 +457,36 @@ private void checkIfMovieExists() {
         }
     });
 }
+    private void addMovieIfNotExists(String movieID, String field, boolean value) {
+        moviesRef.document(movieID).get().addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                DocumentSnapshot document = task.getResult();
+                if (!document.exists()) {
+                    // Фильм не существует, добавляем его
+                    String title = TextTitle.getText().toString();
+                    String year = TextYear.getText().toString();
+                    String rating = TextRating.getText().toString();
+                    String genres = TextGenres.getText().toString();
+                    String countries = TextCountries.getText().toString();
+                    String description = TextDescription.getText().toString();
+                    Movie newMovie = new Movie(movieID, title, year, rating, genres,countries, description, imageUrl, false, false, false);
+                    moviesRef.document(movieID).set(newMovie).addOnSuccessListener(aVoid -> {
+                        Log.d("TAG", "Movie added with ID: " + movieID);
+                    });
+                    // Добавляем staff в подколлекцию
+                    for (Staff staff : staffList) {
+                        moviesRef.document(movieID).collection("staff").document(staff.getStaffId()).set(staff);
+                    }
+                    // Добавляем awards в подколлекцию
+                    for (Award award : awardList) {
+                        moviesRef.document(movieID).collection("awards").add(award);
+                    }
+                }
+                // Обновляем поле (watched или willWatch)
+                updateMovieField(field, value);
+            }
+        });
+    }
     private void updateMovieField(String field, boolean value) {
         String movieID = getArguments().getString("filmId");
         moviesRef.document(movieID).update(field, value).addOnSuccessListener(aVoid -> {
