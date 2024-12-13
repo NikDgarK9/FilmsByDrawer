@@ -54,4 +54,8 @@ public class Movie {
 
     public boolean isWillWatch() {return isWillWatch;}
 
+    public void setMovieID(String movieID) {
+        this.MovieID = movieID;
+    }
+
 }

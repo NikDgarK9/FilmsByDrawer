@@ -38,6 +38,7 @@ import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 import com.squareup.picasso.Picasso;
 
@@ -78,6 +79,7 @@ public class SecondFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        rQueue = Volley.newRequestQueue(getContext());
     }
 
     @Override
@@ -111,6 +113,13 @@ public class SecondFragment extends Fragment {
         recyclerViewAwards.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerViewAwards.setAdapter(awardAdapter);
 
+        db = FirebaseFirestore.getInstance();
+        mAuth = FirebaseAuth.getInstance();
+        if (mAuth.getCurrentUser() != null) {
+            String userId = mAuth.getCurrentUser().getUid();
+            moviesRef = db.collection("users").document(userId).collection("Movies");
+        }
+
         // Получение данных из Bundle
         Bundle bundle = getArguments();
         if (bundle != null) {
@@ -127,14 +136,20 @@ public class SecondFragment extends Fragment {
             TextGenres.setText(genres);
             TextDescription.setText(description);
             Picasso.get().load(imageUrl).into(PreviewIco);
+
+            String filmId = bundle.getString("filmId");
+            boolean isFromFavorites = bundle.getBoolean("isFromFavorites", false);
+            if (isFromFavorites) {
+                if(filmId!=null){
+                // Если переход из избранного, загружаем данные из Firestore
+                loadMovieFromFirestore(filmId);}else { Log.e("SecondFragment", "filmId is null");}
+            } else {
+                // Если переход не из избранного, выполняем обычный запрос к API
+                jsonParse();
+            }
         }
 
-        db = FirebaseFirestore.getInstance();
-        mAuth = FirebaseAuth.getInstance();
-        if (mAuth.getCurrentUser() != null) {
-            String userId = mAuth.getCurrentUser().getUid();
-            moviesRef = db.collection("users").document(userId).collection("Movies");
-        }
+
 
         star_btn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -173,23 +188,17 @@ public class SecondFragment extends Fragment {
             }
         });
 
-        // Инициализация очереди запросов
-        rQueue = Volley.newRequestQueue(view.getContext());
-// Проверяем, откуда был вызван фрагмент
-        boolean isFromFavorites = bundle != null && bundle.getBoolean("isFromFavorites", false);
-        if (!isFromFavorites) {
-            // Если не из избранного, вызываем jsonParse()
-            jsonParse();
-        }
-        // Получаем данные через API
-//        jsonParse();
+
+
         checkIfMovieExists();
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_second, container, false);
+
     }
+
 
     private void jsonParse() {
         // Получаем переданный ID фильма
@@ -394,6 +403,69 @@ public class SecondFragment extends Fragment {
         rQueue.add(request);
     }
 
+    private void loadMovieFromFirestore(String filmId) {
+        // Получаем ссылку на документ фильма
+        moviesRef.document(filmId).get().addOnCompleteListener(task -> {
+            if (task.isSuccessful() && task.getResult() != null) {
+                Movie movie = task.getResult().toObject(Movie.class);
+                if (movie != null) {
+                    // Заполняем UI элементами данными из Firestore
+                    TextTitle.setText(movie.getTitle());
+                    TextYear.setText(movie.getYear());
+                    TextRating.setText(movie.getRating());
+                    TextGenres.setText(movie.getGenres());
+                    TextCountries.setText(movie.getCountries());
+                    TextDescription.setText(movie.getDescription());
+                    Picasso.get().load(movie.getImageUrl()).into(PreviewIco);
+
+                    // Загружаем подколлекции
+                    getStaffFirestore(filmId);
+                    getAwardsFirestore(filmId);
+                }
+            }
+        });
+    }
+
+    private void getStaffFirestore(String filmId) {
+        // Чтение подколлекции staff
+        moviesRef.document(filmId).collection("staff").get().addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                staffList.clear();
+                for (QueryDocumentSnapshot document : task.getResult()) {
+                    Staff staff = document.toObject(Staff.class);
+                    staffList.add(staff);
+                }
+                adapter.notifyDataSetChanged(); // Обновляем адаптер, если у вас есть соответствующий адаптер для staff
+            }
+        });
+    }
+
+    private void getAwardsFirestore(String filmId) {
+        // Чтение подколлекции awards
+        moviesRef.document(filmId).collection("awards").get().addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                awardList.clear();
+                for (QueryDocumentSnapshot document : task.getResult()) {
+                    Award award = document.toObject(Award.class);
+                    awardList.add(award);
+                }
+                awardAdapter.notifyDataSetChanged(); // Обновляем адаптер для наград
+
+                // Проверяем, есть ли награды
+                if (awardList.isEmpty()) {
+                    // Если наград нет, показываем сообщение
+                    recyclerViewAwards.setVisibility(View.GONE);
+                    noAwardsMessage.setVisibility(View.VISIBLE);
+                } else {
+                    // Если награды есть, показываем RecyclerView
+                    recyclerViewAwards.setVisibility(View.VISIBLE);
+                    noAwardsMessage.setVisibility(View.GONE);
+                }
+            } else {
+                Log.e("SecondFragment", "Error getting awards: ", task.getException());
+            }
+        });
+    }
 private void onClickStar() {
     String title = TextTitle.getText().toString();
     String year = TextYear.getText().toString();

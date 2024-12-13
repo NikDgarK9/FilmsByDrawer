@@ -45,23 +45,12 @@ public class FavoriteMoviesAdapter extends RecyclerView.Adapter<FavoriteMoviesAd
                     createBundle(movie));
         }
 
-        private Bundle createBundle(Movie movie) {
-            Bundle bundle = new Bundle();
-            bundle.putString("filmId", movie.getMovieID());
-            bundle.putString("title", movie.getTitle());
-            bundle.putString("year", movie.getYear());
-            bundle.putString("rating", movie.getRating());
-            bundle.putString("genres", movie.getGenres());
-            bundle.putString("description", movie.getDescription());
-            bundle.putString("imageUrl", movie.getImageUrl());
-
-            bundle.putBoolean("isFromFavorites", true); // Указываем, что переход из избранного
-
-            SecondFragment secondFragment = new SecondFragment();
-            secondFragment.setArguments(bundle);
-
-            return bundle;
-        }
+             private Bundle createBundle(Movie movie) {
+                 Bundle bundle = new Bundle();
+                 bundle.putString("filmId", movie.getMovieID());
+                 bundle.putBoolean("isFromFavorites", true); // Указываем, что переход из избранного
+                 return bundle;
+             }
     });
     }
 

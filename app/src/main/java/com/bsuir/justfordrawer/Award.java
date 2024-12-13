@@ -31,4 +31,20 @@ public class Award {
     public int getAwardYear() {
         return awardYear;
     }
+
+    public void setAwardName(String awardName) {
+        this.awardName = awardName;
+    }
+
+    public void setWin(boolean win) {
+        this.win = win;
+    }
+
+    public void setNominationName(String nominationName) {
+        this.nominationName = nominationName;
+    }
+
+    public void setAwardYear(int awardYear) {
+        this.awardYear = awardYear;
+    }
 }
