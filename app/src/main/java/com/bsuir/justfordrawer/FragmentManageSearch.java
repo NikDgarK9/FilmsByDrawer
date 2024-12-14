@@ -88,8 +88,6 @@ public class FragmentManageSearch extends Fragment {
     }
 
     private void fetchFilteredMovies() {
-//        String url = String.format("https://kinopoiskapiunofficial.tech/api/v2.2/films?genres=%s&order=%s&type=FILM&ratingFrom=%s&ratingTo=%s&yearFrom=%s&yearTo=%s&page=1",
-//                genreId, order, ratingFrom, ratingTo, yearFrom, yearTo);
         String url;
         if (countryId != null && !countryId.isEmpty() && !countryId.equals("Страна не выбрана")) {
             // Если страна выбрана
