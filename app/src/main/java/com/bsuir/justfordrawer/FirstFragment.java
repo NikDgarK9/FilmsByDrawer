@@ -7,8 +7,8 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+//import androidx.annotation.NonNull;
+//import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -31,11 +31,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-///**
-// * A simple {@link Fragment} subclass.
-// * Use the {@link FirstFragment#newInstance} factory method to
-// * create an instance of this fragment.
-// */
 public class FirstFragment extends Fragment{
     private RequestQueue rQueue;
     private Toast successful;
@@ -66,7 +61,7 @@ public class FirstFragment extends Fragment{
 
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         sButton=view.findViewById(R.id.searchButton);
         searchText=view.findViewById(R.id.editTextSearch);

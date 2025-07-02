@@ -44,7 +44,7 @@ public class FavoriteMoviesFragment extends Fragment {
     private void setupViewPager(ViewPager viewPager) {
         adapter = new MoviesPagerAdapter(getChildFragmentManager());
         adapter.addFragment(new FavoriteFragment(), "Избранные");
-        adapter.addFragment(new WatchedFragment(), "Просмотренные");
+        adapter.addFragment(new WatchedFragment(), "Просмотрено");
         adapter.addFragment(new WillWatchFragment(), "Буду смотреть");
         viewPager.setAdapter(adapter);
     }
